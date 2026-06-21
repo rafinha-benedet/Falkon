@@ -1,0 +1,251 @@
+/* ===========================
+   styles/Reembolso.css
+   Tela de Reembolso
+   =========================== */
+
+.reembolso-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Breadcrumb */
+.reembolso-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-bottom: 20px;
+}
+
+.breadcrumb-ativo {
+  color: var(--cyan);
+}
+
+/* Título */
+.reembolso-titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.reembolso-subtitulo {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* Grid de dois cards */
+.reembolso-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+/* Produto */
+.produto-corpo {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.produto-imagem-wrap {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  background: var(--bg-hover);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.produto-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.produto-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.produto-nome {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.produto-categoria {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.produto-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detalhe-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.detalhe-label {
+  color: var(--text-muted);
+}
+
+.detalhe-valor {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.detalhe-preco {
+  color: var(--green);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+/* Badge inline */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-entregue {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Resumo carteira */
+.resumo-carteira {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.carteira-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.carteira-credito {
+  color: var(--green);
+}
+
+.carteira-divisor {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+.carteira-total {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.carteira-total-valor {
+  color: var(--green);
+  font-size: 1.15rem;
+}
+
+/* Ações */
+.resumo-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Confirmado */
+.confirmado-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Loading / Erro */
+.reembolso-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 300px;
+  color: var(--text-muted);
+}
+
+.reembolso-erro-estado {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+  margin: 48px auto;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsivo */
+@media (max-width: 680px) {
+  .reembolso-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .produto-corpo {
+    flex-direction: column;
+  }
+
+  .produto-imagem-wrap {
+    width: 80px;
+    height: 80px;
+  }
+}

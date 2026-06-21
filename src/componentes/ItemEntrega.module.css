@@ -1,0 +1,48 @@
+.dados {
+    /* 1. Formato do Card e Bordas Arredondadas */
+    border-radius: 12px; /* Aqui arredondamos as bordas */
+    padding: 15px 20px; /* Espaço interno para o texto não encostar nas bordas */
+    margin-bottom: 15px; /* Espaço externo para separar um card do outro */
+    
+    /* 2. Cores e Fundo */
+    background-color: #1e1e1e; /* Um fundo escuro para destacar o card */
+    border: 1px solid #333; /* Uma borda sutil para definir o limite do card */
+    color: #e0e0e0; /* Cor do texto clara para contrastar com o fundo escuro */
+    
+    /* 3. Sombras (opcional, mas dá um ótimo efeito de profundidade) */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    
+    /* 4. Alinhamento */
+    text-align: center; /* Centraliza o texto (como estava no seu print) */
+    
+    /* 5. Efeito visual ao passar o mouse (opcional) */
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Efeito quando o usuário passa o mouse por cima do card */
+.dados:hover {
+    transform: translateY(-3px); /* Levanta o card levemente */
+    border-color: chocolate; /* Muda a borda para a sua cor tema */
+}
+
+/* Ajuste fino dos parágrafos dentro do card */
+.dados p {
+    margin: 8px 0; /* Espaçamento entre as linhas "Item" e "Status" */
+    font-size: 16px;
+}
+
+.botaoAcao {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: chocolate;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.botaoAcao:hover {
+    background-color: #d2691e; 
+}

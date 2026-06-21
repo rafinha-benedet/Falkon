@@ -1,0 +1,51 @@
+/* ===========================
+   styles/Aviso.css
+   Componente Aviso/Alerta
+   =========================== */
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.aviso-icone {
+  flex-shrink: 0;
+  font-size: 1rem;
+  margin-top: 1px;
+}
+
+.aviso-texto {
+  flex: 1;
+  margin: 0;
+}
+
+/* Tipos */
+.aviso-sucesso {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--green, #10b981);
+}
+
+.aviso-erro {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--red, #ef4444);
+}
+
+.aviso-info {
+  background: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.2);
+  color: var(--text-secondary, #8892a4);
+}
+
+.aviso-aviso {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--amber, #f59e0b);
+}

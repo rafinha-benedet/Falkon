@@ -1,0 +1,70 @@
+/* ===========================
+   styles/Botao.css
+   Componente Botão
+   =========================== */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display, sans-serif);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 11px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+}
+
+.botao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Variante primário */
+.botao-primario {
+  background: var(--cyan, #00d4ff);
+  color: #000;
+}
+
+.botao-primario:hover:not(:disabled) {
+  background: #33ddff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Variante perigo */
+.botao-perigo {
+  background: transparent;
+  color: var(--red, #ef4444);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.botao-perigo:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--red, #ef4444);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+/* Variante ghost */
+.botao-ghost {
+  background: transparent;
+  color: var(--text-secondary, #8892a4);
+  border: 1px solid var(--border-bright, #2a3347);
+}
+
+.botao-ghost:hover:not(:disabled) {
+  color: var(--text-primary, #f1f5f9);
+  background: var(--bg-hover, #1c1f29);
+}
+
+/* Largura total */
+.botao-full {
+  width: 100%;
+}

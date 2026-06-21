@@ -1,0 +1,12 @@
+{
+  "usuario": {
+    "nome": "Joao",
+    "carteira": "1000"
+  },
+
+  "entregas": [
+    { "id": "1", "iten": "caneta", "status": "Em separação" },
+    { "id": "2", "iten": "caderno", "status": "A caminho" },
+    { "id": "3", "iten": "lápis", "status": "Entregue" }
+  ]
+}
