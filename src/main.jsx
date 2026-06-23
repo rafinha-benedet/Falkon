@@ -24,7 +24,7 @@ const ReembolsoComDados = () => {
   
   const [usuario, setUsuario] = useState(null);
 
-  // 3. A MÁGICA ACONTECE AQUI: Buscamos o usuário dinamicamente!
+  // 3. Buscamos o usuário dinamicamente!
   useEffect(() => {
     if (pedidosPuros && pedidoId) {
       // Descobre quem é o dono do pedido que está na URL
