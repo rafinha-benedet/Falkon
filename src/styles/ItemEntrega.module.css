@@ -1,0 +1,150 @@
+/* ===========================
+   ItemEntrega.module.css
+   =========================== */
+
+.dados {
+    border-radius: 12px; 
+    padding: 20px 24px; 
+    margin-bottom: 20px; 
+    background-color: #1e1e1e; 
+    border: 1px solid #333; 
+    color: #e0e0e0; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    
+    /* Layout principal do card em coluna (Andar de cima / Andar de baixo) */
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Espaço entre o andar de cima e a timeline */
+}
+
+.dados:hover {
+    transform: translateY(-3px); 
+    border-color: rgb(21, 40, 51); 
+}
+
+/* --- ANDAR DE CIMA --- */
+.andarSuperior {
+    display: flex;
+    justify-content: space-between; /* Texto na esquerda, Botão na direita */
+    align-items: center;
+    width: 100%;
+}
+
+.infoItem p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.nomeItem {
+    color: white; /* Dá um destaque no nome do item */
+    text-transform: capitalize;
+}
+
+.botaoAcao {
+    padding: 10px 16px;
+    background-color: cyan;
+    color: rgb(21, 40, 51);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s ease;
+}
+
+.botaoAcao:hover {
+    opacity: 0.8;
+}
+
+/* --- ANDAR DE BAIXO (TIMELINE) --- */
+.andarInferior {
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px solid #333; /* Uma linha sutil separando os andares */
+}
+
+.timeline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.etapaContainer {
+    display: flex;
+    align-items: center;
+    flex: 1; /* Faz as etapas dividirem o espaço igualmente */
+}
+
+.etapaContainer:last-child {
+    flex: 0; /* O último não precisa esticar porque não tem linha depois dele */
+}
+
+.etapa {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666; /* Cor inativa (cinza escuro) */
+}
+
+.concluido {
+    color: cyan; /* Cor ativa */
+}
+
+.icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: bold;
+    /* Fundo e borda adaptam se está concluído ou não através do 'currentColor' */
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid currentColor; 
+}
+
+.concluido .icone {
+    background-color: rgba(0, 229, 255, 0.15); /* Fundo ciano transparente */
+}
+
+.textoEtapa {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap; /* Impede o texto de quebrar linha */
+}
+
+.linhaConectora {
+    flex: 1; /* Faz a linha ocupar todo o espaço vazio entre os ícones */
+    height: 2px;
+    background-color: #333; /* Linha inativa */
+    margin: 0 12px;
+    border-radius: 2px;
+}
+
+.linhaAtiva {
+    background-color: cyan; /* Linha ativa */
+}
+
+/* --- RESPONSIVIDADE --- */
+/* Em telas menores, a timeline horizontal quebra. Vamos empilhar! */
+@media (max-width: 768px) {
+    .timeline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .etapaContainer {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .linhaConectora {
+        width: 2px;
+        height: 20px; /* Vira uma linha vertical */
+        margin: 4px 0 4px 11px; /* Alinha a linha embaixo do ícone circular */
+    }
+}

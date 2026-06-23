@@ -6,12 +6,12 @@
 
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import Card from '../components/Card';
-import Botao from '../components/Botao';
-import Aviso from '../components/Aviso';
+import Card from '../componentes/Card';
+import Botao from '../componentes/Botao';
+import Aviso from '../componentes/Aviso';
 import '../styles/Reembolso.css';
 
-const API_BASE = 'http://localhost:3001';
+const API_BASE = 'http://localhost:3000';
 
 /**
  * Reembolso
@@ -19,7 +19,7 @@ const API_BASE = 'http://localhost:3001';
  * Busca os dados do pedido e do usuário, confirma o reembolso.
  *
  * INTEGRAÇÃO COM PARTE 1:
- * - Espera receber pedidos e usuario via Context ou props.
+ * - Espera receber pedidos (expandidos com produto) e usuario via Context ou props.
  * - Para rodar isolado, faz fetch direto da API.
  */
 export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
@@ -31,7 +31,7 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
   const [erro, setErro] = useState(null);
 
   // Busca o pedido pelo ID da URL
-  const pedido = pedidos?.find(p => p.id === Number(pedidoId));
+  const pedido = pedidos?.find(p => String(p.id) === String(pedidoId));
 
   // ── Validações ──────────────────────────────────────────
   if (!pedidos || !usuario) {
@@ -49,21 +49,24 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
         <Aviso tipo="erro">
           Pedido não encontrado. Volte e tente novamente.
         </Aviso>
-        <Botao variante="ghost" onClick={() => navigate('/')}>
+        {/* 1. Usando navigate(-1) para simplesmente voltar à página anterior com segurança */}
+        <Botao variante="ghost" onClick={() => navigate(-1)}>
           ← Voltar para Pedidos
         </Botao>
       </div>
     );
   }
 
-  if (pedido.status !== 'entregue') {
+  // Normalizado para minúsculo conforme o novo JSON
+  if (pedido.status?.toLowerCase() !== 'entregue') {
     return (
       <div className="reembolso-erro-estado">
         <Aviso tipo="info">
           Este pedido não está disponível para reembolso.
           Apenas pedidos com status <strong>entregue</strong> podem ser reembolsados.
         </Aviso>
-        <Botao variante="ghost" onClick={() => navigate('/')}>
+        {/* 2. Redirecionamento corrigido com o ID do usuário */}
+        <Botao variante="ghost" onClick={() => navigate(`/minhas-encomendas/${usuario.id}`)}>
           ← Voltar para Pedidos
         </Botao>
       </div>
@@ -78,7 +81,7 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
 
     try {
       // 1. Altera status do pedido para "reembolso_solicitado"
-      const resPedido = await fetch(`${API_BASE}/orders/${pedido.id}`, {
+      const resPedido = await fetch(`${API_BASE}/pedidos/${pedido.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: 'reembolso_solicitado' }),
@@ -87,12 +90,13 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
       if (!resPedido.ok) throw new Error('Falha ao atualizar o pedido.');
 
       // 2. Devolve o valor integral ao saldo do usuário
-      const novoSaldo = parseFloat((usuario.wallet + pedido.price).toFixed(2));
+      const novoSaldo = parseFloat((usuario.carteira_saldo + pedido.valor_pago).toFixed(2));
 
-      const resUsuario = await fetch(`${API_BASE}/users/${usuario.id}`, {
+      // Rota de atualização do usuário
+      const resUsuario = await fetch(`${API_BASE}/usuarios/${usuario.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ wallet: novoSaldo }),
+        body: JSON.stringify({ carteira_saldo: novoSaldo }),
       });
 
       if (!resUsuario.ok) throw new Error('Falha ao atualizar o saldo.');
@@ -104,8 +108,8 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
 
       setConfirmado(true);
 
-      // Redireciona para a tela de perfil após 2.5s
-      setTimeout(() => navigate('/'), 2500);
+      // 3. Redirecionamento de sucesso corrigido com o ID do usuário
+      setTimeout(() => navigate(`/minhas-encomendas/${usuario.id}`), 2500);
 
     } catch (err) {
       setErro(err.message);
@@ -115,19 +119,19 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
   };
 
   // ── Formatações ──────────────────────────────────────────
-  const precoFormatado = pedido.price?.toLocaleString('pt-BR', {
+  const precoFormatado = pedido.valor_pago?.toLocaleString('pt-BR', {
     style: 'currency', currency: 'BRL',
   });
 
-  const saldoAtual = usuario.wallet?.toLocaleString('pt-BR', {
+  const saldoAtual = usuario.carteira_saldo?.toLocaleString('pt-BR', {
     style: 'currency', currency: 'BRL',
   });
 
-  const saldoApos = (usuario.wallet + pedido.price).toLocaleString('pt-BR', {
+  const saldoApos = (usuario.carteira_saldo + pedido.valor_pago).toLocaleString('pt-BR', {
     style: 'currency', currency: 'BRL',
   });
 
-  const dataFormatada = new Date(pedido.date + 'T12:00:00').toLocaleDateString('pt-BR', {
+  const dataFormatada = new Date(pedido.data + 'T12:00:00').toLocaleDateString('pt-BR', {
     day: '2-digit', month: 'long', year: 'numeric',
   });
 
@@ -169,11 +173,11 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
         {/* ── Card de Detalhes do Pedido ── */}
         <Card titulo="Detalhes do Pedido">
           <div className="produto-corpo">
-            {pedido.productImage && (
+            {pedido.produto?.imagem && (
               <div className="produto-imagem-wrap">
                 <img
-                  src={pedido.productImage}
-                  alt={pedido.productName}
+                  src={pedido.produto.imagem}
+                  alt={pedido.produto.nome}
                   className="produto-imagem"
                   onError={e => { e.target.style.display = 'none'; }}
                 />
@@ -181,8 +185,8 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
             )}
 
             <div className="produto-info">
-              <h2 className="produto-nome">{pedido.productName}</h2>
-              <p className="produto-categoria">{pedido.category}</p>
+              <h2 className="produto-nome">{pedido.produto?.nome || 'Produto Indisponível'}</h2>
+              <p className="produto-categoria">{pedido.produto?.categoria || 'Sem categoria'}</p>
 
               <div className="produto-detalhes">
                 <div className="detalhe-linha">
@@ -249,9 +253,10 @@ export default function Reembolso({ pedidos, usuario, onReembolsoConfirmado }) {
               </div>
             )}
 
+            {/* 4. Botão Cancelar corrigido com o ID do usuário */}
             <Botao
               variante="ghost"
-              onClick={() => navigate('/')}
+              onClick={() => navigate(`/minhas-encomendas/${usuario.id}`)}
               desabilitado={confirmando || confirmado}
               larguraTotal
             >

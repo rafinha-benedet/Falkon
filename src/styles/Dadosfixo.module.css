@@ -1,0 +1,37 @@
+.info {
+    background-color: rgb(21, 40, 51);
+    display: flex;
+    justify-content: center; /* Mudei para center para controlar melhor o espaço com gap */
+    align-items: center;
+    flex-direction: column;
+    gap: 12px; /* Define o espaço exato entre o título, os dados e as estatísticas */
+    min-height: 120px; /* Um pouco maior para caber a nova linha sem apertar */
+    padding: 20px 0; /* Espaço extra em cima e embaixo */
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 20px;
+    border-bottom-left-radius: 15px; 
+    border-bottom-right-radius: 15px; 
+    border-bottom: 3px solid cyan; /* Um detalhe sutil em ciano na borda de baixo para amarrar o design */
+}
+
+.pessoal {
+    display: flex;
+    flex-direction: row;
+    gap: 200px;
+}
+
+/* Nova classe para os status */
+.estatisticas {
+    display: flex;
+    gap: 15px;
+    font-size: 14px; /* Fonte menor para não brigar com o nome e o saldo */
+    color: #a0a0a0; /* Cinza claro */
+    font-weight: normal;
+}
+
+/* Destaque para os números nas estatísticas */
+.estatisticas strong {
+    color: cyan;
+}
